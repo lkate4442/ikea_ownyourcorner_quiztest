@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0058A3" />
+<title>IKEA 書桌生物測驗｜測測你係邊隻書桌生物？</title>
+<meta name="description" content="一分鐘心理測驗，睇下你係邊隻 IKEA 書桌生物，領取你嘅命定入宿套裝！" />
+
+<!-- Open Graph for share -->
+<meta property="og:title" content="測測你係邊隻書桌生物？" />
+<meta property="og:description" content="IKEA 宿舍神隊友推薦｜命定套裝 15% OFF" />
+<meta property="og:type" content="website" />
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ikea: {
+            blue:   '#0058A3',
+            blue2:  '#003D73',
+            yellow: '#FFDB00',
+            yellow2:'#FFC220',
+            cream:  '#FFF8EC',
+          },
+          owl:  { bg:'#E8E3F3', fg:'#7B5FB7' },
+          blob: { bg:'#FDEAEE', fg:'#E27B96' },
+          altar:{ bg:'#FFF4CC', fg:'#E0A800' },
+          dog:  { bg:'#FFEEC7', fg:'#E08800' },
+          dino: { bg:'#E4F3D8', fg:'#5A9B3C' },
+        },
+        fontFamily: {
+          sans: ['"Noto Sans HK"','"Noto Sans TC"','system-ui','-apple-system','BlinkMacSystemFont','sans-serif'],
+          display: ['"Noto Sans HK"','"Noto Sans TC"','sans-serif'],
+        },
+        boxShadow: {
+          card: '0 4px 16px rgba(0,88,163,0.08)',
+          pop:  '0 8px 32px rgba(0,88,163,0.18)',
+        },
+        borderRadius: { '2xl':'20px', '3xl':'28px' },
+      }
+    }
+  }
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+  html, body { background:#FFF8EC; }
+  body { font-family: 'Noto Sans HK','Noto Sans TC',system-ui,sans-serif; -webkit-font-smoothing:antialiased; color:#222; }
+
+  /* mobile-first: center on wider screens */
+  .stage { width:100%; max-width:520px; margin:0 auto; min-height:100vh; background:#FFF8EC; position:relative; }
+
+  /* screen transitions */
+  .screen { display:none; animation: fadeUp .35s ease-out both; }
+  .screen.active { display:block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:translateY(0);} }
+
+  /* tap target feel */
+  .tap { transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+  .tap:active { transform: scale(0.98); }
+
+  /* option button */
+  .opt {
+    background:#fff; border:2px solid #E6E8EC; border-radius:18px;
+    padding:14px 16px 14px 54px; position:relative; text-align:left;
+    font-weight:500; line-height:1.45; color:#1B1B1B;
+    transition: all .15s ease;
+  }
+  .opt:before {
+    content: attr(data-letter);
+    position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    width:32px; height:32px; border-radius:50%;
+    background:#F0F4F8; color:#0058A3; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .opt:hover { border-color:#0058A3; }
+  .opt.selected { border-color:#0058A3; background:#EAF2FA; }
+  .opt.selected:before { background:#0058A3; color:#FFDB00; }
+
+  /* progress pill */
+  .pip { width:26px; height:6px; background:#D6DCE3; border-radius:3px; transition: background .2s; }
+  .pip.done { background:#0058A3; }
+  .pip.active { background:#FFDB00; }
+
+  /* stat ring */
+  .stat-ring { --p:0; --c:#0058A3;
+    width:52px; height:52px; border-radius:50%;
+    background: conic-gradient(var(--c) calc(var(--p)*1%), #E6ECF2 0);
+    display:grid; place-items:center; position:relative;
+  }
+  .stat-ring::before { content:''; position:absolute; inset:5px; background:#fff; border-radius:50%; }
+  .stat-ring > span { position:relative; z-index:1; font-size:11px; font-weight:700; color:#0058A3; }
+
+  /* yellow highlight tag */
+  .tag-yellow {
+    display:inline-block; background:#FFDB00; color:#0058A3;
+    padding:2px 10px; border-radius:999px; font-weight:700; font-size:12px;
+  }
+  .tag-gray {
+    display:inline-block; background:#EAF0F6; color:#0058A3;
+    padding:2px 10px; border-radius:999px; font-weight:600; font-size:11px;
+  }
+
+  /* result card */
+  .result-hero {
+    background: linear-gradient(180deg,#0058A3 0%,#003D73 100%);
+    color:white; border-radius:24px; padding:20px 20px 24px; position:relative; overflow:hidden;
+  }
+  .result-hero .moon { position:absolute; right:20px; top:50%; opacity:.7; font-size:44px; transform:translateY(-50%); }
+
+  /* bottom cta */
+  .bar-15off {
+    background:#FFDB00; color:#0058A3; border-radius:16px;
+    padding:14px 16px; display:flex; gap:10px; align-items:center;
+  }
+
+  /* shake for clash / pulse for match */
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+  .pulse { animation: pulse 2.5s ease-in-out infinite; }
+
+  /* product card */
+  .prod-card { background:#fff; border-radius:16px; padding:14px; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+
+  /* scroll within result */
+  .noscroll { overflow:hidden; }
+
+  /* toast */
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1B1B1B; color:white; padding:10px 16px; border-radius:999px; font-size:13px; z-index:999; opacity:0; transition:opacity .2s; }
+  .toast.show { opacity:1; }
+
+  /* sticky nav */
+  .topbar { position:sticky; top:0; z-index:10; background:rgba(255,248,236,0.92); backdrop-filter:saturate(1.2) blur(10px); }
+
+  /* hide scrollbar on horizontal carousel */
+  .scroll-x { scrollbar-width:none; }
+  .scroll-x::-webkit-scrollbar { display:none; }
+
+  /* small helpers */
+  .ikea-logo {
+    font-weight:900; background:#FFDB00; color:#0058A3;
+    padding:3px 8px; letter-spacing:2px; font-size:14px; border-radius:3px;
+    display:inline-block;
+  }
+
+  /* match/clash card colored top */
+  .vs-match { border-top:4px solid #FFDB00; }
+  .vs-clash { border-top:4px solid #EAF0F6; }
+
+  /* intro creature bounce */
+  @keyframes float { 0%,100% { transform:translateY(0);} 50% { transform:translateY(-8px);} }
+  .float-a { animation: float 3.4s ease-in-out infinite; }
+  .float-b { animation: float 3.4s ease-in-out infinite -1s; }
+  .float-c { animation: float 3.4s ease-in-out infinite -2s; }
+
+  /* Q card */
+  .qcard {
+    background:#fff; border-radius:24px; padding:18px;
+    box-shadow:0 6px 22px rgba(0,88,163,0.08);
+  }
+
+  /* campaign sticker tags (inspired by 開學要有一角) */
+  .sticker {
+    padding:6px 14px;
+    font-weight:900;
+    font-size:13px;
+    letter-spacing:0.02em;
+    position:relative;
+    box-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+  }
+  .sticker-yellow {
+    background:#FFDB00; color:#0058A3;
+    clip-path: polygon(2% 0, 98% 4%, 100% 96%, 4% 100%);
+  }
+  .sticker-yellow::before, .sticker-yellow::after {
+    content:''; position:absolute; width:6px; height:6px; border-radius:50%; background:#0058A3;
+  }
+  .sticker-yellow::before { top:4px; left:4px; }
+  .sticker-yellow::after  { bottom:4px; right:4px; }
+  .sticker-blue {
+    background:#0058A3; color:#FFDB00;
+    border-radius: 999px 999px 999px 6px;
+    padding:7px 16px;
+  }
+
+  /* underline highlight on hero "角" */
+  .hero-underline {
+    position:relative; display:inline-block;
+  }
+  .hero-underline::after {
+    content:''; position:absolute; left:-4px; right:-4px; bottom:2px; height:10px;
+    background:#FFDB00; z-index:-1; transform: skewX(-8deg);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="stage shadow-2xl shadow-black/5">
+
+  <!-- ============ 1. INTRO SCREEN ============ -->
+  <section id="screen-intro" class="screen active">
+    <!-- top bar -->
+    <header class="px-5 pt-5 pb-3 flex items-center justify-between">
+      <img src="assets/logo.png" alt="IKEA" class="h-7 w-auto">
+      <span class="text-xs text-ikea-blue/70 font-medium">HALL LIFE QUIZ</span>
+    </header>
+
+    <!-- hero: campaign key visual -->
+    <div class="px-4 pt-2">
+      <img src="assets/slogan-keyvisual.png" alt="開學，要有一角" class="w-full h-auto">
+    </div>
+
+    <!-- subtitle + description -->
+    <div class="px-5 mt-2">
+      <div class="text-[17px] font-black text-ikea-blue text-center">
+        測測你係邊隻書桌生物？
+      </div>
+      <p class="mt-4 text-[14px] text-ikea-blue/85 leading-relaxed">
+        Hall Life 正式展開！到底你係摺拉把嘅<b>爆肝夜貓</b>，定係間房變公海嘅<b>吹水獸</b>？用 <b>1 分鐘</b>測出你嘅專屬命定角同相剋 Roommate！Share 埋結果，即拎 <b class="text-ikea-blue">15% OFF</b> 優惠碼帶走你的命定神裝！
+      </p>
+    </div>
+
+    <!-- start button -->
+    <div class="px-5 mt-6 pb-4">
+      <button id="btn-start"
+        class="tap w-full bg-ikea-blue text-white font-black text-lg py-4 rounded-2xl shadow-pop flex items-center justify-center gap-2">
+        開始測驗
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="text-center text-[10px] text-ikea-blue/50 mt-4">
+        © Inter IKEA Systems B.V. 2024 ｜ 優惠受條款及細則約束
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 2. QUIZ SCREEN ============ -->
+  <section id="screen-quiz" class="screen">
+    <header class="topbar px-5 pt-5 pb-3 flex items-center gap-3">
+      <button id="btn-back" class="tap w-9 h-9 rounded-full bg-white shadow-card grid place-items-center text-ikea-blue" aria-label="上一題">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="flex gap-1 flex-1" id="progress-dots"></div>
+      <div class="text-xs font-bold text-ikea-blue" id="q-counter">1/8</div>
+    </header>
+
+    <div class="px-5 pt-4 pb-8">
+      <div class="qcard">
+        <div id="q-tag" class="tag-yellow mb-3">Q1</div>
+        <h2 id="q-text" class="text-[18px] font-bold text-ikea-blue leading-snug"></h2>
+        <div id="q-options" class="mt-4 flex flex-col gap-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. RESULT SCREEN ============ -->
+  <section id="screen-result" class="screen">
+    <!-- top bar -->
+    <header class="px-5 pt-5 pb-2 flex items-center justify-between">
+      <img src="assets/logo.png" alt="IKEA" class="h-7 w-auto">
+      <div class="flex gap-2">
+        <button id="btn-restart" class="tap flex items-center gap-1 bg-white text-ikea-blue border border-ikea-blue/20 rounded-full px-3 py-1.5 text-xs font-bold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          重新測驗
+        </button>
+        <button id="btn-share" class="tap flex items-center gap-1 bg-ikea-blue text-white rounded-full px-3 py-1.5 text-xs font-bold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          分享結果
+        </button>
+      </div>
+    </header>
+
+    <div class="px-5 pt-2 pb-8 space-y-4" id="result-root"></div>
+  </section>
+
+</div>
+
+<!-- toast -->
+<div id="toast" class="toast">連結已複製</div>
+
+<!-- ============ DATA + LOGIC ============ -->
+<script>
+/* ---------- CREATURES ---------- */
+const CREATURES = {
+  'night-owl': {
+    id:'night-owl', name:'爆肝夜貓', en:'THE NIGHT-OWL GRINDER', emoji:'🦉',
+    img:'assets/creatures/night-owl.png',
+    color:'#7B5FB7', bgColor:'#EFEAF7',
+    desc:'太陽落山先識得郁，入夜靈感多到 CLS（Creative Learning Spirit）爆發。早八堂係天敵，房內長期只有電腦螢幕光。',
+    quote:'日頭沉睡，夜晚醒神，我嘅靈感喺夜晚先開門。',
+    stats: { '夜型指數':98, '專注指數':92, 'EMO指數':70, '續航指數':88 },
+    products: [
+      { name:'GLADHOJDEN', sub:'升降書枱', price:'1,499', old:'1,799', img:'assets/products/gladhojden.png', desc:'坐定定起靈感，打機做功課自由切換。'},
+      { name:'KOPPLA',     sub:'3-way 拖板連 USB', price:'139.9', img:'assets/products/koppla.png', desc:'充電夠位，夜貓唔怕裝置沒電。'},
+    ],
+    match:'bed-blob',      matchDesc:'大家一齊唔出房，全日講唔夠 3 句話，默契滿分！', matchTag:['#I人至上','#宅宿拍檔'],
+    clash:'social-dog',    clashDesc:'佢帶人返房嘈，搞到你 SLDPK 複雜化。',            clashTag:['#講不停','#公海擔當'],
+  },
+  'bed-blob': {
+    id:'bed-blob', name:'床地縛靈', en:'THE BED-BOUND BLOB', emoji:'🛏️',
+    img:'assets/creatures/bed-blob.png',
+    color:'#E27B96', bgColor:'#FDEAEE',
+    desc:'極致 I 人，能量來自張床。能坐不站，能躺不坐。Weekend 會喺張床完成食飯同溫書，視張床為神聖領土。',
+    quote:'床以外嘅地方，都係遙遠嘅他鄉。',
+    stats: { '夜型指數':65, '專注指數':30, 'EMO指數':55, '續航指數':20 },
+    products: [
+      { name:'ÅFJÄLL',  sub:'泡棉床褥',       price:'799.9', old:'899.9', img:'assets/products/afjall.png', desc:'軟熟質感，週末冬眠必備。'},
+      { name:'STUK',    sub:'7 格懸掛式收納', price:'59.9',  img:'assets/products/stuk.png', desc:'掛床邊攞嘢唔使落床。'},
+    ],
+    match:'bed-blob',      matchDesc:'同類地縛靈：各自攤床，平行宇宙，毫無壓力。',  matchTag:['#I人至上','#宅宿拍檔'],
+    clash:'survivor-dino', clashDesc:'佢太勤力格價搬嘢，搞到你覺得好大壓力。',       clashTag:['#CP值達人','#執房狂'],
+  },
+  'altar-guardian': {
+    id:'altar-guardian', name:'祭壇守護獸', en:'THE ALTAR GUARDIAN', emoji:'✨',
+    img:'assets/creatures/altar-guardian.png',
+    color:'#E0A800', bgColor:'#FFF4CC',
+    desc:'書枱係用嚟「擺祭壇」。滿佈小卡、盲盒、精品。溫書溫到懷疑人生時，望下啲精神食糧即刻滿血復活。',
+    quote:'書可以唔讀，祭壇唔可以亂。',
+    stats: { '夜型指數':55, '專注指數':88, 'EMO指數':35, '續航指數':78 },
+    products: [
+      { name:'PIPLÄRKA',  sub:'傾斜書枱',     price:'599.9', old:'799.9', img:'assets/products/piplarka.png', desc:'可傾斜枱面，睇書、畫畫、擺祭壇一 take 過。'},
+      { name:'BÖNSYRSA',  sub:'書枱收納系列', price:'22.9',  old:'29.9',  img:'assets/products/bonsyrsa-organiser.png', desc:'小卡盲盒各歸其位，信仰收納。'},
+    ],
+    match:'altar-guardian',matchDesc:'同好「坑友」一齊 Unbox，品味互相 Validate。',   matchTag:['#開盒狂魔','#周邊信仰'],
+    clash:'social-dog',    clashDesc:'手多 Roommate 掂你絕版周邊，即刻反面。',        clashTag:['#講不停','#手多'],
+  },
+  'social-dog': {
+    id:'social-dog', name:'公海吹水獸', en:'THE SOCIAL SOCIALITE', emoji:'🎉',
+    img:'assets/creatures/social-dog.png',
+    color:'#E08800', bgColor:'#FFEEC7',
+    desc:'一隻充滿 Golden Retriever 能量嘅熱情狗狗。間房變咗公海，日日有人入嚟吹水食宵夜。Hall 入面嘅公關擔當。',
+    quote:'你肯出聲，我就可以同你傾到天光。',
+    stats: { '夜型指數':78, '專注指數':28, 'EMO指數':15, '續航指數':95 },
+    products: [
+      { name:'RIGGA',      sub:'吊衣架',      price:'129.9', old:'149.9', img:'assets/products/rigga.png', desc:'客嚟到可以掛褸，宵夜 Crew 即時舒服。'},
+      { name:'IKEA 365+',  sub:'玻璃杯 36cl', price:'23.9',  img:'assets/products/ikea365-mug.png', desc:'一齊飲嘢吹水必備。'},
+    ],
+    match:'social-dog',    matchDesc:'同類 E 人：你一句我一句，成個宿舍變主場。', matchTag:['#講不停','#公海擔當'],
+    clash:'night-owl',     clashDesc:'你要社交，佢要安靜，磁場不合。',            clashTag:['#通宵達人','#Deadline戰士'],
+  },
+  'survivor-dino': {
+    id:'survivor-dino', name:'極限生存獸', en:'THE ULTIMATE SURVIVOR', emoji:'🦖',
+    img:'assets/creatures/survivor-dino.png',
+    color:'#5A9B3C', bgColor:'#E4F3D8',
+    desc:'空間極細但生存能力極強。追求 CP 值天花板，用最平價錢買最實用物品。退宿唔准扣錢，免鑽牆係生存底線。',
+    quote:'每一毫子都係 Project，每一吋空間都係挑戰。',
+    stats: { '夜型指數':45, '專注指數':82, 'EMO指數':40, '續航指數':92 },
+    products: [
+      { name:'TISKEN',   sub:'吸盤掛鉤',   price:'16.9', img:'assets/products/tisken.png',   desc:'免鑽牆生存必備，退宿唔扣錢。'},
+      { name:'STORAVAN', sub:'廁所刷',     price:'29.9', img:'assets/products/storavan.png', desc:'宿舍衛生基本盤，實用至上。'},
+    ],
+    match:'survivor-dino', matchDesc:'格價達人拍檔：一齊夾單免運費，慳到盡。',   matchTag:['#CP值之神','#格價達人'],
+    clash:'altar-guardian',clashDesc:'亂 fing 錢嘅闊少：佢買周邊你睇到心痛。', clashTag:['#開盒狂魔','#周邊信仰'],
+  },
+};
+
+/* ---------- QUESTIONS ---------- */
+const QUESTIONS = [
+  { q:'開學抽中傳說中嘅「早八」堂（8:30am），你第一個反應係：',
+    note:'測試：作息時間與社交傾向',
+    options: [
+      { t:'早八？不了。我嘅人生太陽落山先開始，CLS（Creative Learning Spirit）滿載，今晚通宵趕 Deadline 啦。', to:'night-owl' },
+      { t:'天地堂緊係留喺張床度。床係神聖不可侵犯嘅領土，幫我 Tick 出席啦唔該。', to:'bed-blob' },
+      { t:'照起身！順便敲隔離房門約埋班 Friend 食個靚早餐直落，JHGG（Just Hangout & Gather Good）。', to:'social-dog' },
+      { t:'搭車太貴又嘥時間，不如上網搵 Source 自學算，慳返筆錢食個靚 Tea 仲好。', to:'survivor-dino' },
+    ]},
+  { q:'當你望住自己宿舍張書枱，你心入面諗：',
+    note:'測試：空間整理與美學堅持',
+    options: [
+      { t:'亂？呢啲叫「亂中有序」，你唔明㗎喇，得我一個先知啲 Assignment 壓咗喺邊。', to:'night-owl' },
+      { t:'書可以唔讀，祭壇唔可以亂！最緊要啲盲盒同小卡排得靚，精神食糧不可侵犯。', to:'altar-guardian' },
+      { t:'枱面？我平時都係攤喺床度做功課㗎啦，張枱用嚟擺雜物㗎啫。', to:'bed-blob' },
+      { t:'即刻度位！點樣用最平嘅掛鉤同層架，將收納空間用到極致，退宿唔俾 Warden 扣錢。', to:'survivor-dino' },
+    ]},
+  { q:'Roommate 突然話今晚會帶大班 Friend 返房「傾計 / 食宵夜」，你會：',
+    note:'測試：I 人與 E 人的極限碰撞',
+    options: [
+      { t:'極度興奮！「入嚟食個宵夜囉 Ching！」即刻開門迎客，間房秒變公海。', to:'social-dog' },
+      { t:'表面微笑，內心崩潰。即刻拉埋床簾，戴上降噪耳機進入結界。', to:'bed-blob' },
+      { t:'警告佢哋：「食可以，但千祈唔好掂到我枱面啲絕版周邊，否則即刻反面！」', to:'altar-guardian' },
+      { t:'借啲意行開，去 24 小時 Zone 避世，順便啪杯啡繼續肝我份 Paper。', to:'night-owl' },
+    ]},
+  { q:'月尾窮到就嚟食樹皮，簡直係 SLDPK（Super Low Daily Pocket-money King），但突然見到件超靚嘅書枱小物，你會：',
+    note:'測試：價值觀與消費模式',
+    options: [
+      { t:'信仰充值最重要！飯可以唔食，周邊唔可以唔買，即刻磅水。', to:'altar-guardian' },
+      { t:'格價先！睇下有冇高 CP 值平替，用最少嘅錢買最高嘅生活質素先係王道。', to:'survivor-dino' },
+      { t:'問下全層有冇人夾單免運費，順便 R 人請食飯。', to:'social-dog' },
+      { t:'望下就算，反正買返嚟最後都係俾啲 Reference Paper 同雜物疊住曬。', to:'night-owl' },
+    ]},
+  { q:'終於捱到 Weekend，你心目中完美嘅 Hall Life 一日係點過？',
+    note:'測試：最終生活態度',
+    options: [
+      { t:'喺床度過。由朝到晚都唔離開張床，床以外嘅地方都係遙遠嘅他鄉。', to:'bed-blob' },
+      { t:'零食、Game、成班朋友，全層一齊開 Party，做個世界級 E 人！', to:'social-dog' },
+      { t:'終於有時間慢慢執靚我個完美陣地，瘋狂打卡放上 IG Story 曬命。', to:'altar-guardian' },
+      { t:'瘋狂補眠，補足精神夜晚再起身同個 Mid-term 決一死戰。', to:'night-owl' },
+    ]},
+  { q:'朝早 9 點突然轉上 Zoom Tutorial，教授仲要求開 Cam，你第一時間會：',
+    note:'測試：網課狀態與偶包程度',
+    options: [
+      { t:'完美 Set 好個 Cam 嘅角度，務求令全班都見到我背後個靚靚「祭壇」同絕版海報，品味不容妥協。', to:'altar-guardian' },
+      { t:'熄 Cam 熄 Mic，人喺張床度，部電腦擺喺心口，精神上與教授同在。', to:'bed-blob' },
+      { t:'亂手亂腳搵幾本教科書墊高部 Laptop，再加個幾十蚊嘅平價夾燈頂住先，實用最緊要。', to:'survivor-dino' },
+      { t:'頂住個大黑眼圈，手揸大杯黑啡，背景係尋晚通宵大戰完嘅災難級亂葬崗。', to:'night-owl' },
+      { t:'未開始上堂已經喺 Chatbox 同啲 groupmate 狂吹水，甚至拉埋同房一齊入鏡 say hi！', to:'social-dog' },
+    ]},
+  { q:'Sem 尾 / Mid-term 完結，面對張亂到七彩嘅書枱，你嘅「執枱策略」係：',
+    note:'測試：空間整理習慣',
+    options: [
+      { t:'執枱？張枱不嬲都係用嚟擺雜物㗎啦，我只要確保張床無雜物阻住我攤屍就得。', to:'bed-blob' },
+      { t:'小心翼翼咁抹乾淨每一件盲盒同公仔，重新排好陣型。至於啲 Notes 同 Textbook？掟落床底算啦。', to:'altar-guardian' },
+      { t:'靠「眼不見為淨」大法，將所有嘢掃晒落櫃桶，或者推埋一邊，夠位擺部電腦就當執咗。', to:'night-owl' },
+      { t:'叫成班 Friend 上嚟「幫手執房」，結果變成大食會，張枱最後仲亂過之前。', to:'social-dog' },
+      { t:'拎出珍藏嘅「免鑽牆」掛鉤同百變收納盒，誓要將每一吋空間用到盡，退宿絕對唔俾 Warden 扣一毫子！', to:'survivor-dino' },
+    ]},
+  { q:'去 IKEA 買開學恩物，你第一時間會衝去邊個區？',
+    note:'測試：產品偏好，直接 Match 命定套裝',
+    options: [
+      { t:'梗係試勻晒所有床褥同咕𠱸，搵張最軟熟嘅，然後幻想自己喺上面冬眠。', to:'bed-blob' },
+      { t:'瘋狂研究洞洞板同展示櫃，腦海已經 Plan 緊點樣將啲周邊神聖咁擺上去。', to:'altar-guardian' },
+      { t:'直奔收納區！尋找最平、最百搭嘅手推車同箱，計盡 CP 值。', to:'survivor-dino' },
+      { t:'買嘢其次，最緊要同班 Friend 喺 Showroom 瘋狂打卡，再落去食肉丸熱狗！', to:'social-dog' },
+      { t:'去睇工作燈同人體工學椅，為咗應付無數個趕 Deadline 嘅寂寞夜晚做足準備。', to:'night-owl' },
+    ]},
+];
+
+/* ---------- ESSENTIAL PACKAGE (result bottom) ---------- */
+const ESSENTIAL_PACK = [
+  { name:'TISKEN',    sub:'吸盤掛鉤',        price:'16.9',  img:'assets/products/tisken.png' },
+  { name:'STORAVAN',  sub:'廁所刷',          price:'29.9',  img:'assets/products/storavan.png' },
+  { name:'IKEA 365+', sub:'玻璃杯 36cl',     price:'23.9',  img:'assets/products/ikea365-mug.png' },
+  { name:'IKEA 365+', sub:'碗 16cm',         price:'19.9',  img:'assets/products/ikea365-bowl.png' },
+  { name:'GULVIAL',   sub:'毛巾 70x140cm',   price:'79.9',  img:'assets/products/gulvial.png' },
+  { name:'KOPPLA',    sub:'3-way 拖板 USB',  price:'139.9', img:'assets/products/koppla.png' },
+];
+
+/* ---------- CORE LOGIC ---------- */
+const state = {
+  idx: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+function show(screenId) {
+  $$('.screen').forEach(el => el.classList.remove('active'));
+  $('#' + screenId).classList.add('active');
+  window.scrollTo({ top:0, behavior:'instant' });
+}
+
+function renderDots() {
+  const root = $('#progress-dots');
+  root.innerHTML = QUESTIONS.map((_,i) => {
+    const cls = i < state.idx ? 'pip done' : (i === state.idx ? 'pip active' : 'pip');
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  $('#q-counter').textContent = `${state.idx+1}/${QUESTIONS.length}`;
+}
+
+function renderQuestion() {
+  renderDots();
+  const q = QUESTIONS[state.idx];
+  $('#q-tag').textContent = `Q${state.idx+1}`;
+  $('#q-text').textContent = q.q;
+  const root = $('#q-options');
+  root.innerHTML = '';
+  q.options.forEach((o, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const selected = state.answers[state.idx] === i;
+    const b = document.createElement('button');
+    b.className = 'tap opt' + (selected ? ' selected' : '');
+    b.setAttribute('data-letter', letter);
+    b.textContent = o.t;
+    b.addEventListener('click', () => pickOption(i));
+    root.appendChild(b);
+  });
+  $('#btn-back').style.visibility = state.idx === 0 ? 'hidden' : 'visible';
+}
+
+function pickOption(i) {
+  state.answers[state.idx] = i;
+  // brief highlight, then advance
+  renderQuestion();
+  setTimeout(() => {
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx++;
+      renderQuestion();
+    } else {
+      renderResult();
+      show('screen-result');
+    }
+  }, 220);
+}
+
+function goBack() {
+  if (state.idx > 0) {
+    state.idx--;
+    renderQuestion();
+  }
+}
+
+function scoreQuiz() {
+  // Max possible per creature
+  const maxPer = Object.fromEntries(Object.keys(CREATURES).map(k => [k, 0]));
+  for (const q of QUESTIONS) for (const o of q.options) maxPer[o.to]++;
+
+  // Actual tally
+  const actual = Object.fromEntries(Object.keys(CREATURES).map(k => [k, 0]));
+  state.answers.forEach((ans, i) => {
+    if (ans == null) return;
+    actual[QUESTIONS[i].options[ans].to]++;
+  });
+
+  // Ratio
+  const ratios = Object.fromEntries(Object.keys(CREATURES).map(k => [k, actual[k]/maxPer[k]]));
+  let max = -1;
+  for (const k in ratios) if (ratios[k] > max) max = ratios[k];
+  const topCreatures = Object.keys(ratios).filter(k => ratios[k] === max);
+
+  if (topCreatures.length === 1) return { winner: topCreatures[0], ratios, actual, maxPer };
+
+  // Tie-break: latest answer in user's sequence that maps to a tied creature
+  for (let i = state.answers.length - 1; i >= 0; i--) {
+    const c = QUESTIONS[i].options[state.answers[i]]?.to;
+    if (topCreatures.includes(c)) return { winner: c, ratios, actual, maxPer };
+  }
+  return { winner: topCreatures[0], ratios, actual, maxPer };
+}
+
+/* ---------- RESULT RENDER ---------- */
+function renderResult(override) {
+  const winner = override || scoreQuiz().winner;
+  const c = CREATURES[winner];
+  const m = CREATURES[c.match];
+  const x = CREATURES[c.clash];
+  state.winner = winner;
+
+  const statsHTML = Object.entries(c.stats).map(([k,v]) => {
+    const color = k === 'EMO指數' ? '#E27B96' : (k === '續航指數' ? '#5A9B3C' : '#0058A3');
+    const icon = ({ '夜型指數':'🌙','專注指數':'📖','EMO指數':'🌧','續航指數':'🔋' })[k] || '•';
+    return `
+      <div class="flex flex-col items-center gap-1">
+        <div class="text-xs font-bold text-white/85">${k}</div>
+        <div class="stat-ring" style="--p:${v};--c:${color}"><span style="color:${color}">${icon}</span></div>
+        <div class="text-white font-black text-sm">${v}%</div>
+      </div>`;
+  }).join('');
+
+  const productsHTML = c.products.map(p => `
+    <div class="prod-card flex gap-3 items-center">
+      <div class="w-24 h-24 shrink-0 bg-[#F6F8FA] rounded-xl grid place-items-center overflow-hidden">
+        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain p-1">
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="text-ikea-blue font-black text-[15px] leading-tight">${p.name}</div>
+        <div class="text-ikea-blue/80 text-[13px] leading-tight">${p.sub}</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <div class="text-ikea-blue font-black text-lg">$${p.price}</div>
+          ${p.old ? `<div class="text-xs line-through text-ikea-blue/40">$${p.old}</div>` : ''}
+        </div>
+        <div class="text-[11px] text-ikea-blue/60 leading-snug mt-0.5 line-clamp-2">${p.desc || ''}</div>
+      </div>
+      <button aria-label="加入購物車" class="tap w-10 h-10 shrink-0 rounded-full bg-ikea-yellow grid place-items-center shadow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 10.6a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 7H6M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" stroke="#0058A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>`).join('');
+
+  const essentialHTML = ESSENTIAL_PACK.map(p => `
+    <div class="flex-shrink-0 w-[96px]">
+      <div class="w-full aspect-square bg-white rounded-xl grid place-items-center overflow-hidden">
+        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-contain p-2">
+      </div>
+      <div class="mt-1.5 text-[11px] font-bold text-ikea-blue leading-tight">${p.name}</div>
+      <div class="text-[10px] text-ikea-blue/70 leading-tight">${p.sub}</div>
+      <div class="text-[12px] font-black text-ikea-blue">$${p.price}</div>
+    </div>`).join('');
+
+  const html = `
+    <!-- HERO: creature reveal -->
+    <div class="rounded-3xl overflow-hidden" style="background: linear-gradient(180deg,#0058A3 0%,#003D73 100%);">
+      <div class="p-5 pb-2 relative min-h-[360px]">
+        <div class="text-[13px] text-white/80 font-medium">你係⋯</div>
+        <h1 class="mt-1 font-black text-white leading-[1.05] text-[34px] sm:text-[40px] max-w-[58%]">${c.name}</h1>
+        <div class="mt-1 text-[11px] tracking-[.12em] font-bold text-ikea-yellow max-w-[58%]">${c.en}</div>
+
+        <!-- creature illustration -->
+        <div class="absolute right-2 top-8 w-[46%] pointer-events-none">
+          <img src="${c.img}" alt="${c.name}" class="w-full drop-shadow-xl">
+        </div>
+
+        <p class="mt-36 text-[13px] text-white/90 leading-relaxed">${c.desc}</p>
+      </div>
+
+      <!-- stats -->
+      <div class="bg-white/10 mx-4 mb-4 rounded-2xl p-3 grid grid-cols-4 gap-1">
+        ${statsHTML}
+      </div>
+    </div>
+
+    <!-- QUOTE -->
+    <div class="rounded-2xl bg-white p-5 shadow-card">
+      <div class="text-xs font-bold text-ikea-blue/80">口頭禪</div>
+      <div class="mt-2 text-ikea-blue font-black text-[18px] leading-snug relative pl-5">
+        <span class="absolute left-0 top-0 text-ikea-yellow text-2xl leading-none">“</span>
+        ${c.quote}
+        <span class="text-ikea-yellow">”</span>
+      </div>
+    </div>
+
+    <!-- 專屬配置 -->
+    <div>
+      <div class="flex items-center gap-2 mb-2 px-1">
+        <span class="text-ikea-yellow">✦</span>
+        <h3 class="font-black text-ikea-blue">你嘅專屬配置</h3>
+      </div>
+      <div class="space-y-3">${productsHTML}</div>
+    </div>
+
+    <!-- MATCH / CLASH -->
+    <div class="grid grid-cols-2 gap-3">
+      <div class="prod-card vs-match">
+        <div class="tag-yellow">最夾生物</div>
+        <div class="mt-2 flex items-start gap-2">
+          <img src="${m.img}" alt="${m.name}" class="w-16 h-16 object-contain shrink-0">
+          <div class="min-w-0">
+            <div class="font-black text-ikea-blue text-[14px] leading-tight">${m.name}</div>
+            <div class="text-[11px] text-ikea-blue/70 mt-1 leading-snug">${c.matchDesc}</div>
+          </div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-1">
+          ${c.matchTag.map(t=>`<span class="tag-gray">${t}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="prod-card vs-clash">
+        <div class="tag-gray">相剋生物</div>
+        <div class="mt-2 flex items-start gap-2">
+          <img src="${x.img}" alt="${x.name}" class="w-16 h-16 object-contain shrink-0">
+          <div class="min-w-0">
+            <div class="font-black text-ikea-blue text-[14px] leading-tight">${x.name}</div>
+            <div class="text-[11px] text-ikea-blue/70 mt-1 leading-snug">${c.clashDesc}</div>
+          </div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-1">
+          ${c.clashTag.map(t=>`<span class="tag-gray">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- 15% OFF CTA -->
+    <a href="https://www.ikea.com/hk/zh/" target="_blank" rel="noopener"
+       class="tap block rounded-2xl bg-ikea-yellow p-4 text-ikea-blue shadow-pop">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-ikea-blue text-ikea-yellow grid place-items-center font-black text-[14px] leading-tight text-center">15%<br>OFF</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-black text-[15px] leading-tight">領取你嘅命定套裝 15% OFF 優惠！</div>
+          <div class="text-[12px] opacity-80 mt-0.5">IKEA 為你準備好入宿神隊友</div>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </a>
+
+    <!-- ESSENTIAL PACKAGE -->
+    <div class="rounded-2xl bg-white p-4 shadow-card">
+      <div class="flex items-center gap-2 mb-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 0v20M3 7l9 5 9-5" stroke="#0058A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="font-black text-ikea-blue text-[15px]">Essential Package 入宿懶人包</h3>
+      </div>
+      <div class="scroll-x flex gap-3 overflow-x-auto -mx-1 px-1 pb-1">${essentialHTML}</div>
+      <p class="text-[10px] text-ikea-blue/50 mt-3 leading-snug">
+        * 優惠受條款及細則約束。圖片只供參考。© Inter IKEA Systems B.V. 2024
+      </p>
+    </div>
+
+    <!-- RELATED BTS BANNER -->
+    <a href="https://www.ikea.com/hk/zh/" target="_blank" rel="noopener"
+       class="tap block rounded-2xl p-4 text-white shadow-card relative overflow-hidden"
+       style="background: linear-gradient(135deg, #0058A3 0%, #003D73 100%);">
+      <div class="text-[10px] tracking-widest font-bold text-ikea-yellow mb-1">BTS OFFER</div>
+      <div class="font-black text-[18px] leading-tight">開學神隊友 Back-to-School 優惠</div>
+      <div class="text-[12px] opacity-80 mt-1">多款書枱／收納／床褥特價，限時開倉。</div>
+      <div class="text-[13px] font-bold text-ikea-yellow mt-2">立即睇優惠 →</div>
+      <div class="absolute -right-4 -bottom-4 text-7xl opacity-20">🛒</div>
+    </a>
+
+    <!-- retry spacer -->
+    <div class="pt-2 pb-4">
+      <button id="btn-retry" class="tap w-full bg-white border-2 border-ikea-blue/20 text-ikea-blue font-bold py-3 rounded-2xl">
+        重新測驗一次
+      </button>
+    </div>
+  `;
+
+  $('#result-root').innerHTML = html;
+  $('#btn-retry').addEventListener('click', restart);
+}
+
+/* ---------- ACTIONS ---------- */
+function start() {
+  state.idx = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  renderQuestion();
+  show('screen-quiz');
+}
+
+function restart() {
+  start();
+}
+
+async function shareResult() {
+  const c = CREATURES[state.winner];
+  const url = location.href.split('#')[0] + `#${c.id}`;
+  const text = `我係「${c.name}」${c.emoji}！${c.quote}\n\n你又係邊隻書桌生物？ 👇`;
+  const payload = { title:'測測你係邊隻書桌生物？', text, url };
+  try {
+    if (navigator.share) {
+      await navigator.share(payload);
+    } else {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      showToast('連結已複製，可以分享畀朋友！');
+    }
+  } catch(e) { /* user cancelled */ }
+}
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- INIT ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  $('#btn-start').addEventListener('click', start);
+  $('#btn-back').addEventListener('click', goBack);
+  $('#btn-restart').addEventListener('click', restart);
+  $('#btn-share').addEventListener('click', shareResult);
+
+  // allow ?debug=night-owl to preview any result
+  const debug = new URLSearchParams(location.search).get('debug');
+  const hashC = location.hash.replace('#','');
+  const preview = debug || (CREATURES[hashC] ? hashC : null);
+  if (preview) {
+    state.winner = preview;
+    renderResult(preview);
+    show('screen-result');
+  }
+});
+</script>
+</body>
+</html>
